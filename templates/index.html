@@ -1,0 +1,483 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+
+    <title>ResumeAI | Intelligent Resume Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
+            Resume<span class="logo-highlight">AI</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#about">About</a>
+        </div>
+
+        <a href="#analyzer" class="nav-button">Get Started ↗</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    AI-POWERED CAREER INTELLIGENCE
+                </div>
+
+                <h1>
+                    Your Next Career Move
+                    <br>
+                    Starts With <span class="gradient-text">Your Resume.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Analyze your resume, discover matching skills, identify
+                    missing requirements, and improve your job readiness with
+                    your intelligent career assistant.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#analyzer" class="main-button">
+                        Analyze My Resume <span>→</span>
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span class="trust-icon">✧</span>
+                        Smart skill matching
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">⌁</span>
+                        Instant feedback
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">↗</span>
+                        Career improvement
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-outer"></div>
+                <div class="orbit orbit-inner"></div>
+
+                <div class="ai-core">
+                    <div class="ai-core-inner">
+                        <span class="ai-star">✦</span>
+                        <span class="ai-core-label">AI</span>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-card-top">
+                    <span class="floating-icon">✧</span>
+                    <div>
+                        <strong>Resume Analysis</strong>
+                        <small>Intelligence activated</small>
+                    </div>
+                    <span class="live-dot"></span>
+                </div>
+
+                <div class="floating-card floating-card-bottom">
+                    <span class="floating-icon cyan">✓</span>
+                    <div>
+                        <strong>Skill Insights</strong>
+                        <small>Discover your potential</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div class="stat-item">
+                <span class="stat-icon">◈</span>
+                <div>
+                    <strong>Resume Scanning</strong>
+                    <small>Extract resume information</small>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-icon cyan">⌘</span>
+                <div>
+                    <strong>Skill Comparison</strong>
+                    <small>Compare job requirements</small>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-icon purple">✦</span>
+                <div>
+                    <strong>Smart Suggestions</strong>
+                    <small>Find areas to improve</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="analyzer-section" id="analyzer">
+            <div class="section-heading">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL CAREER LAB
+                </div>
+
+                <h2>Let's Analyze Your <span class="gradient-text">Resume</span></h2>
+
+                <p>
+                    Upload your PDF resume and provide a job description
+                    to begin your analysis.
+                </p>
+            </div>
+
+            <div class="analyzer-layout">
+                <div class="glass-panel upload-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="step-label">STEP 01</span>
+                            <h3>Upload Your Resume</h3>
+                        </div>
+                        <span class="panel-icon">↥</span>
+                    </div>
+
+                    <form id="resumeForm"
+                          action="/analyze"
+                          method="POST"
+                          enctype="multipart/form-data">
+
+                        <label for="resume">Resume document</label>
+
+                        <label for="resume" class="drop-zone" id="dropZone">
+                            <span class="upload-icon">⇧</span>
+                            <strong>Drop your PDF here</strong>
+                            <span class="upload-subtext">
+                                or click to browse your computer
+                            </span>
+                            <span class="file-format">PDF DOCUMENT · MAX 5 MB</span>
+                            <input type="file"
+                                   id="resume"
+                                   name="resume"
+                                   accept=".pdf,application/pdf"
+                                   required>
+                        </label>
+
+                        <div class="selected-file" id="fileName">
+                            <span>▤</span>
+                            <span class="file-label">No file selected</span>
+                        </div>
+
+                        <label for="jobDescription">Job description</label>
+
+                        <textarea id="jobDescription"
+                                  name="jobDescription"
+                                  rows="7"
+                                  maxlength="15000"
+                                  placeholder="Paste the job description here. Include the required skills, qualifications, and responsibilities..."
+                                  required></textarea>
+
+                        <div class="textarea-footer">
+                            <span>Include as many job requirements as possible.</span>
+                            <span id="charCount">0 / 15000</span>
+                        </div>
+
+                        <button type="submit"
+                                class="main-button analyze-button"
+                                id="analyzeButton">
+                            <span>✦</span>
+                            Analyze My Resume
+                            <span class="button-arrow">→</span>
+                        </button>
+
+                        <p class="form-status" id="formStatus" role="status"></p>
+
+                        <p class="privacy-note">
+                            <span>⌑</span>
+                            Your resume is processed for analysis.
+                        </p>
+                    </form>
+                </div>
+
+                <div class="glass-panel preview-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="step-label">STEP 02</span>
+                            <h3>Your Analysis</h3>
+                        </div>
+                        <span class="live-badge">
+                            <span class="status-dot"></span>
+                            READY
+                        </span>
+                    </div>
+
+                    <div id="emptyMatch" class="empty-analysis">
+                        <div class="empty-illustration">
+                            <div class="document-shape">
+                                <span class="document-star">✦</span>
+                                <span class="document-line"></span>
+                                <span class="document-line short"></span>
+                                <span class="document-line"></span>
+                                <span class="document-line medium"></span>
+                            </div>
+                            <div class="scan-line"></div>
+                        </div>
+
+                        <h3>Your insights will appear here</h3>
+
+                        <p>
+                            Upload your resume and enter a job description.
+                            Your skill matches, analysis score, and
+                            recommendations will appear here.
+                        </p>
+
+                        <div class="preview-points">
+                            <span>✓ Match score</span>
+                            <span>✓ Skill gaps</span>
+                            <span>✓ Suggestions</span>
+                        </div>
+                    </div>
+
+                    <div id="matchContent" hidden>
+                        <div class="score-card">
+                            <div class="score-ring" id="scoreRing">
+                                <div class="score-ring-center">
+                                    <strong id="scoreValue">0%</strong>
+                                    <span>Match score</span>
+                                </div>
+                            </div>
+
+                            <div class="score-details">
+                                <span class="step-label">RESUME COMPATIBILITY</span>
+                                <h3 id="scoreTitle">Analysis complete</h3>
+                                <p id="scoreSummary">
+                                    Your resume analysis is ready.
+                                </p>
+                                <small id="scoreNote"></small>
+                            </div>
+                        </div>
+
+                        <div class="mini-stats">
+                            <div class="mini-stat">
+                                <span class="mini-stat-icon green">✓</span>
+                                <div>
+                                    <strong id="matchedCount">0</strong>
+                                    <small>Matched skills</small>
+                                </div>
+                            </div>
+
+                            <div class="mini-stat">
+                                <span class="mini-stat-icon pink">!</span>
+                                <div>
+                                    <strong id="missingCount">0</strong>
+                                    <small>Missing skills</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4>Skill Match Overview</h4>
+                            <canvas id="skillsChart"
+                                    aria-label="Chart comparing matched and missing skills">
+                            </canvas>
+                        </div>
+
+                        <div class="result-actions">
+                            <a id="downloadReport"
+                               class="main-button"
+                               href="#"
+                               hidden>
+                                Download PDF Report ↓
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="results">
+            <div class="section-heading">
+                <div class="eyebrow">YOUR CAREER INSIGHTS</div>
+                <h2>Understand Your <span class="gradient-text">Results</span></h2>
+                <p>Explore your skills and find ways to strengthen your resume.</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="glass-panel result-panel">
+                    <div class="result-title">
+                        <span class="result-symbol green">✓</span>
+                        <div>
+                            <h3>Matched Skills</h3>
+                            <p>Skills found in your resume</p>
+                        </div>
+                    </div>
+                    <div id="matchedSkills" class="skill-list">
+                        <p class="muted-text">Your matched skills will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel result-panel">
+                    <div class="result-title">
+                        <span class="result-symbol pink">!</span>
+                        <div>
+                            <h3>Skills to Develop</h3>
+                            <p>Skills mentioned in the job description</p>
+                        </div>
+                    </div>
+                    <div id="missingSkills" class="skill-list">
+                        <p class="muted-text">Your missing skills will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel result-panel">
+                    <div class="result-title">
+                        <span class="result-symbol purple">✦</span>
+                        <div>
+                            <h3>Resume Skills</h3>
+                            <p>Skills identified in your resume</p>
+                        </div>
+                    </div>
+                    <div id="resumeSkills" class="skill-list">
+                        <p class="muted-text">Detected resume skills will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel result-panel">
+                    <div class="result-title">
+                        <span class="result-symbol cyan">↗</span>
+                        <div>
+                            <h3>Improvement Plan</h3>
+                            <p>Recommendations for your next steps</p>
+                        </div>
+                    </div>
+                    <div id="suggestions" class="suggestion-list">
+                        <p class="muted-text">
+                            Personalized recommendations will appear here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="dashboard">
+            <div class="section-heading">
+                <div class="eyebrow">YOUR PROGRESS</div>
+                <h2>Analysis <span class="gradient-text">History</span></h2>
+                <p>Review your previous resume analyses from this application.</p>
+            </div>
+
+            <div class="glass-panel history-panel">
+                <div class="history-heading">
+                    <div>
+                        <h3>Recent Analyses</h3>
+                        <p id="historyCount">Your previous reports will appear here.</p>
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button refresh-button"
+                            id="refreshHistory">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>JOB TITLE</th>
+                                <th>MATCH SCORE</th>
+                                <th>REPORT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyBody">
+                            <tr>
+                                <td colspan="4" class="empty-history">
+                                    Your analysis history will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section" id="about">
+            <div class="section-heading">
+                <div class="eyebrow">BUILT FOR YOUR FUTURE</div>
+                <h2>Smarter Tools for a <span class="gradient-text">Stronger Career</span></h2>
+                <p>Turn your resume into a starting point for career growth.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-panel feature-card">
+                    <span class="feature-icon purple">✦</span>
+                    <h3>Intelligent Analysis</h3>
+                    <p>Review your resume against the skills and requirements in a job description.</p>
+                </div>
+
+                <div class="glass-panel feature-card">
+                    <span class="feature-icon cyan">◈</span>
+                    <h3>Skill Gap Detection</h3>
+                    <p>Identify relevant skills that may be missing from your resume.</p>
+                </div>
+
+                <div class="glass-panel feature-card">
+                    <span class="feature-icon green">↗</span>
+                    <h3>Actionable Feedback</h3>
+                    <p>Get practical suggestions to improve your resume and preparation.</p>
+                </div>
+
+                <div class="glass-panel feature-card">
+                    <span class="feature-icon pink">▤</span>
+                    <h3>Downloadable Reports</h3>
+                    <p>Keep a PDF report of your results for future reference.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
+            Resume<span class="logo-highlight">AI</span>
+        </a>
+
+        <p>AI Resume Analyzer · MCA Software Engineering Project</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+    <!-- Chart.js draws the skill comparison chart. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Your application's JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+```
